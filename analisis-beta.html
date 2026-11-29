@@ -48,8 +48,9 @@ td.f.rj{background:#FBD5D0;color:var(--red)}td.f.ok{background:#CDEBD6;color:#1F
 .cd{background:#fff;border:2px solid #C9A84C;border-radius:12px;padding:12px 14px;margin-bottom:10px}.cd.v{border-color:#2E7D4F;background:#eef7f1}.cd.fin{border-color:#8a93a8;background:#f4f5f8}
 .cd .tp{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}.cd .tp b{font-size:16px}.cd .tp em{font-style:normal;font-size:12px;color:#555}
 .cd .fr{font-size:15px;margin:6px 0}.cd .br{height:16px;border-radius:8px;background:#cdd6ea;position:relative;overflow:hidden;margin:8px 0 3px}.cd .br i{position:absolute;top:0;bottom:0}
-.cd .sc{display:flex;justify-content:space-between;font-size:11px;color:#555}.cd .ap{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.cd .ap div{border:1px solid #bbb;border-radius:7px;padding:3px 8px;font-size:12px;text-align:center;background:#fff}.cd .ap .nx{background:#C9A84C;color:#fff;font-weight:700;border-color:#C9A84C}.cd .ap .pa{opacity:.45}
-.cd .nt{font-size:12.5px;color:#555;margin-top:7px}details.dt{margin:14px 0}details.dt>summary{cursor:pointer;font-weight:700;background:#F5F3EE;border:1px solid #D8D4C8;border-radius:10px;padding:10px 14px}
+.cd .sc{display:flex;justify-content:space-between;font-size:11px;color:#555}.cd .ap{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.cd .ap div{border:1px solid #bbb;border-radius:7px;padding:3px 8px;font-size:12px;text-align:center;background:#fff}.cd .ap .nx{background:#C9A84C;color:#fff;font-weight:700;border-color:#C9A84C}.cd .ap .pa{opacity:.45}.cd.fin .ap .pa{opacity:1;background:#f6dcd7}
+.cd .nt{font-size:12.5px;color:#555;margin-top:7px}.tw{overflow-x:auto;background:#fff;border-radius:10px}.tw table{width:100%;border-collapse:collapse;font-size:13px}.tw th{background:#1B2A4A;color:#fff;padding:6px 8px;text-align:left}.tw td{padding:6px 8px;border-bottom:1px solid #e3e0d6}
+details.dt{margin:14px 0}details.dt>summary{cursor:pointer;font-weight:700;background:#F5F3EE;border:1px solid #D8D4C8;border-radius:10px;padding:10px 14px}
 
 .sw{display:inline-block;margin:6px 0 2px;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer}.sw input{vertical-align:-2px;margin-right:6px}
 td.jg1{min-width:46px;padding:3px 3px;font-size:15px;font-weight:700;background:#fff;color:#555}
@@ -80,6 +81,8 @@ td.jg1{min-width:56px}
  <label class="sw"><input type="checkbox" id="r3"> Aplicar regla de oro 3 con 5 (cancela si los <b>5 primeros sorteos</b> son 5 dígitos distintos). Si los <b>8 primeros</b> son 8 distintos, se anula siempre</label>
  <div class="h2">Ciclos en carrera <span id="ncar"></span></div><p class="qq">Los que ya entraron a Análisis y todavía no cerraron. En orden de etapas, de más lejos a más cerca. <span id="base"></span></p><div class="rs" id="resumen"></div>
  <div id="juego"></div>
+ <div class="h2" style="margin-top:26px">Análisis post-ventana <span id="npost"></span></div><p class="qq">Ciclos que llegaron a Y máx sin que saliera el dígito. Se siguen hasta que sale, para medir cuánto se demora después de la ventana.</p><div class="rs" id="rpost"></div>
+ <div id="post"></div>
  <details class="dt"><summary>Detalles técnicos: tabla completa, α, β, cálculo por fila y gráfico</summary>
  <div class="sub">Unidades <span id="est"></span></div>
  <div class="box"><div id="lista-u"></div></div>
@@ -93,7 +96,7 @@ td.jg1{min-width:56px}
  <div class="sec2" style="display:none"><div class="sub" style="font-size:14px">Análisis cerrados · Decenas</div>
  <div class="box"><div id="cerr-d"></div></div></div>
  </details>
- <div class="met" style="margin-top:14px">Esta pantalla muestra solo los ciclos en carrera. Lo ganado y el detalle de cada ciclo cerrado están en <a href="research.html">Research</a> (bloque 8, Detalle).</div>
+ <div class="met" style="margin-top:14px">Esta pantalla muestra los ciclos en carrera y los que pasaron Y máx (post-ventana). Lo ganado y el detalle de cada ciclo cerrado están en <a href="research.html">Research</a> (bloque 8, Detalle).</div>
  <div class="met"><b>Método BETA.</b> Arranque = sorteo siguiente a la última salida del dígito más atrasado (Y = 1). Cada dígito distinto nuevo ocupa el lugar X y tiene α = log(Y) ÷ log(X); el 1º tiene α = 1 (el 9º también por log). β N = log(sorteo del último repetido antes del nuevo distinto) ÷ log(N); solo existe si hubo repetidos. Se cancela si algún α o algún β llega a 2 o más (confirmado por Luis); regla 3 opcional con el interruptor. Al salir el 9º distinto: β máx = el mayor β entre β 2 y β 8; β virtual 8 = (2 − β máx) ÷ β máx + β máx; β virtual 9 = (2 − β virtual 8) ÷ β virtual 8 + β virtual 8; β virtual 10 = (2 − β virtual 9) ÷ β virtual 9 + β virtual 9; Y máx = 10<sup>β virtual 10</sup> redondeado hacia arriba. Ventana de juego: 11 sorteos, del Y mín (= Y máx − 10) al Y máx; el Y máx es el último sorteo que se juega. Reglas de oro: algún α ≥ 2 o algún β ≥ 2, y 8 distintos seguidos al principio (la de 5 es opcional). Paga 7 veces lo apostado. Esta app es independiente del Análisis actual.</div>
 </div>
 <script src="nac-core.js"></script>
@@ -191,7 +194,7 @@ function render1(f){
   if(s.ep)R.push({T,pos:i,dig:s.ep.dig,A:s.ep.A,arr:s.ep.arr,L:s.ep.L});
   else if(s.saleEp)R.push({T,pos:i,dig:s.saleEp.dig,A:s.saleEp.A,arr:s.saleEp.arr,L:s.saleEp.L,salio:true,Ys:s.saleEp.Ys,dentro:s.saleEp.dentro});
   s.cer.forEach(c=>Cer.push(Object.assign({T},c)))}
- R.forEach(r=>ENJ.push(Object.assign({f},r)));Cer.forEach(c=>SUM.push(c));
+ R.forEach(r=>ENJ.push(Object.assign({f},r)));Cer.forEach(c=>SUM.push(Object.assign({f},c)));
  if(!R.length){$("lista-"+f).innerHTML='<div class="vac">Ninguna fila está en análisis por ahora (se entra '+(LN.reglas.ent==='A'?'al llegar a '+LIM+' sorteos sin salir':'5 sorteos antes de Y mín, cuando ya salieron los 9 distintos')+').</div>';$("calc-"+f).innerHTML=""}
  else{
  let h='<table><thead><tr><th class="p">Turno</th><th class="p">Pos</th><th>Dígito<br>faltante</th>';
@@ -237,14 +240,24 @@ function cuando(T){
  if(cs===ymd(mana))return "mañana "+dn+" a las "+T.hora;
  if(cs<hoy)return "el del "+fc(cs)+" a las "+T.hora+" (faltan cargar sorteos)";
  return dn+" "+fc(cs)+" a las "+T.hora}
+function cardPV(c){const A=c.A,T=c.T,cif=c.f==="u"?"Unidades":"Decenas",Ya=T.data.length-1-c.L,dp=Ya-A.v2;
+ const fd=y=>T.data[c.L+y]?fmt(T.data[c.L+y].k):"–";
+ const mx=Ya,pc=x=>(100*x/mx).toFixed(1)+"%";
+ const bar=`<div class="br"><i style="left:0;width:${pc(A.v1-1)};background:#9fb0d6"></i><i style="left:${pc(A.v1-1)};width:${pc(A.v2-A.v1+1)};background:#C9A84C"></i><i style="left:${pc(A.v2)};width:${pc(dp)};background:#B03A2E;opacity:.75"></i></div><div class="sc"><span>0</span><span>ventana ${A.v1} a ${A.v2}</span><span>hoy ${Ya}</span></div>`;
+ const vs=[];for(let y=A.v1;y<=Ya;y++){const t=T.data[c.L+y];if(t)vs.push(`<div class="${y>A.v2?"pa":""}" title="${fmt(t.k)}">${y}: <b>${t[c.f][c.pos]}</b></div>`)}
+ const calc=`<details style="margin-top:8px"><summary style="cursor:pointer;font-size:13px;font-weight:700">Ver cálculo</summary><div class="nt" style="line-height:1.6">Distintos: ${A.D.map(z=>`${z.x}º = ${z.d} (sorteo ${z.y}, α ${z.a.toFixed(5).replace(".",",")})`).join(" · ")}<br>β: ${A.B.map(z=>`β${z.N} = ${z.b.toFixed(5).replace(".",",")}`).join(" · ")}<br>β máx = ${A.bmax.toFixed(5).replace(".",",")} → β virtual 8 = ${A.cad[1].toFixed(5).replace(".",",")} → β virtual 9 = ${A.cad[2].toFixed(5).replace(".",",")} → β virtual 10 = ${A.cad[3].toFixed(5).replace(".",",")} → Y máx = ${A.yraw.toFixed(2).replace(".",",")} → <b>${A.Y}</b></div></details>`;
+ return `<div class="cd fin" style="border-color:#B03A2E;background:#fbf1ef"><div class="tp"><b>${cif} · Posición ${c.pos+1} · Dígito ${c.dig}</b><em>${T.nombre} ${T.hora||""} · arrancó ${fmt(c.arr)}</em></div>
+ <div class="fr">⌛ <b>Pasó Y máx.</b> La ventana fue del <b>${A.v1}</b> al <b>${A.v2}</b> (${fd(A.v1)} al ${fd(A.v2)}). Hoy va el sorteo <b>${Ya}</b>: lleva <b>${dp}</b> sorteo${dp===1?"":"s"} después de Y máx y el ${c.dig} todavía no salió.</div>${bar}
+ <div class="nt">Qué salió desde que empezó la ventana (en rojo claro, después de Y máx):</div><div class="ap">${vs.join("")}</div>${calc}</div>`}
 function pintar(){
  $("base").textContent=$("est").textContent;
- const ET=[["a3","8/10 o menos","juntando datos"],["a2","Más de 10 sorteos antes de Y mín",""],["a1","De 6 a 10 sorteos antes de Y mín",""],["a0","De 1 a 5 sorteos antes de Y mín",""],["v","En la ventana (entre Y mín y Y máx)",""],["p","Pasó Y máx y todavía no salió",""]];
+ const ET=[["a3","8/10 o menos","juntando datos"],["a2","Más de 10 sorteos antes de Y mín",""],["a1","De 6 a 10 sorteos antes de Y mín",""],["a0","De 1 a 5 sorteos antes de Y mín",""],["v","En la ventana (entre Y mín y Y máx)",""]];
  const key=r=>{const A=r.A;if(A.v1===undefined)return"a3";const nx=A.Yact+1;if(nx<A.v1){const f=A.v1-nx;return f>9?"a2":f>4?"a1":"a0"}if(nx<=A.v2)return"v";return"p"};
  const L=ENJ.filter(r=>!r.salio).map(r=>({r,k:key(r)}));
- $("ncar").textContent="· "+L.length;
+ const PV=SUM.filter(c=>c.tipo==="ventana"&&!c.post),PS=SUM.filter(c=>c.tipo==="ventana"&&c.post);
+ $("ncar").textContent="· "+L.filter(x=>x.k!=="p").length;
  $("resumen").innerHTML=ET.map(e=>{const n=L.filter(x=>x.k===e[0]).length;return e[0]==="a3"&&!n?"":`<div class="${e[0]==="v"&&n?"ok":""}"><span>${e[1]}</span><b>${n}</b></div>`}).join("");
- if(!L.length){$("juego").innerHTML='<div class="vac" style="background:#fff;border-radius:10px">Hoy no hay ningún ciclo en carrera (se entra '+(LN.reglas.ent==='A'?'al llegar a '+LIM+' sorteos sin salir':'5 sorteos antes de Y mín')+').</div>';return}
+ if(!L.length&&!PV.length&&!PS.length){$("post").innerHTML='';$("rpost").innerHTML='';$("npost").textContent='';$("juego").innerHTML='<div class="vac" style="background:#fff;border-radius:10px">Hoy no hay ningún ciclo en carrera (se entra '+(LN.reglas.ent==='A'?'al llegar a '+LIM+' sorteos sin salir':'5 sorteos antes de Y mín')+').</div>';return}
  const card=r=>{const A=r.A,cif=r.f==="u"?"Unidades":"Decenas",tit=`${cif} · Posición ${r.pos+1} · Dígito ${r.dig}`,sub=`${r.T.nombre} ${r.T.hora||""} · arrancó ${fmt(r.arr)}`;
   let cls="cd",fr="",bar="",ch="",nt="";
   if(A.v1===undefined){fr=`🔎 <b>Juntando datos.</b> Hoy va el sorteo ${A.Yact}. Salieron ${A.nd} de 9 distintos; todavía no hay ventana.`}
@@ -254,13 +267,26 @@ function pintar(){
     if(nx>=A.v1){cls+=" v";fr=`🟢 <b>EN LA VENTANA.</b> Se juega el sorteo <b>${nx}</b> (el ${nx-A.v1+1} de ${A.v2-A.v1+1}): <b>$ ${mon(LN.stakeY(A,nx))}</b>, <b>${cuando(r.T)}</b>. Ya apostado: $ ${mon(LN.apuesta(A,A.Yact,null).tot||0)}.`}
     else{const f=A.v1-nx;fr=`⏳ <b>Esperando.</b> Hoy va el sorteo <b>${A.Yact}</b>. La ventana empieza en el <b>${A.v1}</b> (${f===0?"es el próximo sorteo: "+cuando(r.T):"faltan "+f+" sorteo"+(f>1?"s":"")+" antes de empezar"}) y termina en el <b>${A.v2}</b>.`}
     bar=`<div class="br"><i style="left:0;width:${pc(A.Yact)};background:#9fb0d6"></i><i style="left:${pc(A.v1-1)};width:${(100*(A.v2-A.v1+1)/mx).toFixed(1)}%;background:#C9A84C;opacity:.85"></i></div><div class="sc"><span>0</span><span>hoy ${A.Yact}</span><span>ventana ${A.v1} a ${A.v2}</span></div>`;
-    const sh=[];for(let y=A.v1;y<=A.v2;y++)sh.push(y);const pn=Math.max(nx,A.v1);
-    ch=`<div class="nt">Qué se juega en cada sorteo de la ventana:</div><div class="ap">`+sh.map(y=>`<div class="${y===pn?"nx":(y<nx?"pa":"")}">${y} · $ ${mon(LN.stakeY(A,y))}${y===pn?"<br><small>"+(nx<A.v1?"empieza":"próximo")+"</small>":""}</div>`).join("")+`</div>`;
+    const sh=[];for(let y=A.v1;y<=A.v2;y++)sh.push(y);const pn=nx>=A.v1?nx:-1;
+    ch=`<div class="nt">Qué se juega en cada sorteo de la ventana:</div><div class="ap">`+sh.map(y=>`<div class="${y===pn?"nx":(y<nx?"pa":"")}">${y} · $ ${mon(LN.stakeY(A,y))}${y===pn?"<br><small>se juega ahora</small>":""}</div>`).join("")+`</div>`;
     nt=`<div class="nt">Si no sale en toda la ventana se pierden $ ${mon(LN.apuesta(A,A.v2,null).tot||0)}.</div>`}}
   return `<div class="${cls}"><div class="tp"><b>${tit}</b><em>${sub}</em></div><div class="fr">${fr}</div>${bar}${ch}${nt}</div>`};
  let h="";
  for(const e of ET.slice().reverse()){const g=L.filter(x=>x.k===e[0]).sort((a,b)=>b.r.A.Yact-a.r.A.Yact);if(!g.length)continue;
   h+=`<div class="h2" style="font-size:16px;margin-top:14px">${e[1]} <span style="font-weight:400;color:#555">· ${g.length}</span></div>`+g.map(x=>card(x.r)).join("")}
+ if(!h)h='<div class="vac" style="background:#fff;border-radius:10px">Hoy no hay ningún ciclo en carrera antes de Y máx.</div>';
+ $("juego").innerHTML=h;h="";
+ const PR=L.filter(x=>x.k==="p");
+ const dms=PS.map(c=>c.post.Ys-c.A.v2),prom=dms.length?(dms.reduce((a,b)=>a+b,0)/dms.length).toFixed(1).replace(".",","):"–";
+ $("npost").textContent="· "+(PV.length+PR.length+PS.length);
+ $("rpost").innerHTML=`<div class="ro"><span>Pasó Y máx, todavía no salió</span><b>${PV.length+PR.length}</b></div><div><span>Ya salieron después de Y máx</span><b>${PS.length}</b></div><div><span>Demora promedio después de Y máx</span><b>${prom}</b><small>sorteos</small></div>`;
+ h+=PV.map(cardPV).join("")+PR.map(x=>card(x.r)).join("");
+ if(PS.length){const dm=PS.map(c=>c.post.Ys-c.A.v2),pr=dm.reduce((a,b)=>a+b,0)/dm.length;
+  h+=`<div class="h2" style="font-size:16px;margin-top:18px">Ya salieron después de Y máx <span style="font-weight:400;color:#555">· ${PS.length}</span></div><p class="qq">Cuántos sorteos después de Y máx salió el dígito.</p>
+  <div class="tw"><table><thead><tr><th>Turno</th><th>Cifra</th><th>Posición</th><th>Dígito</th><th>Ventana</th><th>Salió en</th><th>Demora después de Y máx</th></tr></thead><tbody>`+
+  PS.slice().sort((a,b)=>b.post.fecha.localeCompare(a.post.fecha)).map(c=>`<tr><td>${c.T.nombre}</td><td>${c.f==="u"?"Unidades":"Decenas"}</td><td>${c.pos+1}</td><td><b>${c.dig}</b></td><td>${c.A.v1} a ${c.A.v2}</td><td>sorteo ${c.post.Ys} (${fmt(c.post.fecha)})</td><td><b>${c.post.Ys-c.A.v2}</b> sorteos</td></tr>`).join("")+`</tbody></table></div>`}
+ if(!h)h='<div class="vac" style="background:#fff;border-radius:10px">Todavía no hay ciclos que hayan pasado Y máx.</div>';
+ $("post").innerHTML=h;return;
  $("juego").innerHTML=h}
 function elegir(){
  const T=TS.find(t=>t.id===SEL);
