@@ -108,7 +108,9 @@ const fmt=LN.fmt;
 const n5=x=>x.toFixed(5).replace(".",","),mon=x=>x.toLocaleString("es-AR");
 const fc=k=>{const[a,b,c]=k.split("-");return c+"/"+b+"/"+a.slice(2)};
 const P=i=>String(i+1).padStart(2,"0");
-let TS=[],SEL="todos",OPEN=new Set();window.tg=k=>{OPEN.has(k)?OPEN.delete(k):OPEN.add(k);render()};
+let TS=[],SEL="todos",OPEN=new Set(),ORDE=1;window.ordE=()=>{ORDE=-ORDE;render()};
+function rango(r){const A=r.A;if(r.pv)return -1000+(A.v2-A.Yact);if(r.salio)return 1;if(A.v1===undefined)return 5000;const nx=A.Yact+1;if(nx>=A.v1&&nx<=A.v2)return 2;return 10+(A.v1-nx)}
+window.tg=k=>{OPEN.has(k)?OPEN.delete(k):OPEN.add(k);render()};
 function estado(r){const A=r.A;
  if(r.salio)return{t:A.v1===undefined?"Salió "+r.dig+" ✓ antes del 9º":"Salió "+r.dig+" ✓ "+(r.dentro?"dentro":"fuera")+" de la ventana",c:"ok"};
  if(A.sinB)return{t:"9º distinto salió, pero no hay ningún β (a definir)",c:"rj"};
@@ -194,12 +196,13 @@ function render1(f){
   if(s.ep)R.push({T,pos:i,dig:s.ep.dig,A:s.ep.A,arr:s.ep.arr,L:s.ep.L});
   else if(s.saleEp)R.push({T,pos:i,dig:s.saleEp.dig,A:s.saleEp.A,arr:s.saleEp.arr,L:s.saleEp.L,salio:true,Ys:s.saleEp.Ys,dentro:s.saleEp.dentro});
   s.cer.forEach(c=>{Cer.push(Object.assign({T},c));if(c.tipo==="ventana"&&!c.post)R.push({T,pos:i,dig:c.dig,A:LN.analizar(T.data.slice(c.L+1).map(x=>x[f][i])),arr:c.arr,L:c.L,pv:true})})}
- R.forEach(r=>{if(!r.pv)ENJ.push(Object.assign({f},r))});Cer.forEach(c=>SUM.push(Object.assign({f},c)));
+ R.forEach(r=>{if(!r.pv)ENJ.push(Object.assign({f},r))});
+ R.sort((a,b)=>ORDE*(rango(a)-rango(b))||a.T.nombre.localeCompare(b.T.nombre)||a.pos-b.pos);Cer.forEach(c=>SUM.push(Object.assign({f},c)));
  if(!R.length){$("lista-"+f).innerHTML='<div class="vac">Ninguna fila está en análisis por ahora (se entra '+(LN.reglas.ent==='A'?'al llegar a '+LIM+' sorteos sin salir':'5 sorteos antes de Y mín, cuando ya salieron los 9 distintos')+').</div>';$("calc-"+f).innerHTML=""}
  else{
  let h='<table><thead><tr><th class="p">Turno</th><th class="p">Pos</th><th>Dígito<br>faltante</th>';
  for(let x=1;x<=10;x++)h+=`<th>${x}º</th>`;
- h+='<th class="fin">α máx</th><th class="fin">β máx</th><th class="fin">Reglas<br>de oro</th><th class="fin">Y máx /<br>ventana</th><th class="fin" colspan="11">Jugada · sorteos Y mín a Y máx (monto a apostar)</th><th class="fin">Apostado<br>hasta hoy</th><th class="fin">Estado</th><th class="fin">Gráfico</th></tr></thead><tbody>';
+ h+='<th class="fin">α máx</th><th class="fin">β máx</th><th class="fin">Reglas<br>de oro</th><th class="fin">Y máx /<br>ventana</th><th class="fin" colspan="11">Jugada · sorteos Y mín a Y máx (monto a apostar)</th><th class="fin">Apostado<br>hasta hoy</th><th class="fin" style="cursor:pointer" onclick="ordE()" title="Tocá para invertir el orden">Estado '+(ORDE>0?'▲':'▼')+'<br><small style="font-weight:400">tocá para ordenar</small></th><th class="fin">Gráfico</th></tr></thead><tbody>';
  let C="";
  for(const r of R){const A=r.A,e=r.pv?{c:"tipo-canc",t:"POST-VENTANA<br>pasó Y máx hace "+(A.Yact-A.v2)+" sorteo"+(A.Yact-A.v2===1?"":"s")}:estado(r);
   const ap=A.v1!==undefined?LN.apuesta(A,r.salio?r.Ys:A.Yact,r.salio?r.Ys:null):null;
