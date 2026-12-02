@@ -81,8 +81,8 @@ td.jg1{min-width:56px}
  <label class="sw"><input type="checkbox" id="r3"> Aplicar regla de oro 3 con 5 (cancela si los <b>5 primeros sorteos</b> son 5 dígitos distintos). Si los <b>8 primeros</b> son 8 distintos, se anula siempre</label>
  <div class="h2">Ciclos en carrera <span id="ncar"></span></div><p class="qq">Los que ya entraron a Análisis y todavía no cerraron. En orden de etapas, de más lejos a más cerca. <span id="base"></span></p><div class="rs" id="resumen"></div>
  <div id="juego"></div>
- <div class="h2" style="margin-top:26px">Análisis post-ventana <span id="npost"></span></div><p class="qq">Ciclos que llegaron a Y máx sin que saliera el dígito. Se siguen hasta que sale, para medir cuánto se demora después de la ventana.</p><div class="rs" id="rpost"></div>
- <div id="post"></div>
+ <div id="rpost" style="display:none"></div><span id="npost" style="display:none"></span>
+ <div id="post" style="margin-top:16px"></div>
  <details class="dt"><summary>Detalles técnicos: tabla completa, α, β, cálculo por fila y gráfico</summary>
  <div class="sub">Unidades <span id="est"></span></div>
  <div class="box"><div id="lista-u"></div></div>
@@ -96,7 +96,7 @@ td.jg1{min-width:56px}
  <div class="sec2" style="display:none"><div class="sub" style="font-size:14px">Análisis cerrados · Decenas</div>
  <div class="box"><div id="cerr-d"></div></div></div>
  </details>
- <div class="met" style="margin-top:14px">Esta pantalla muestra los ciclos en carrera y los que pasaron Y máx (post-ventana). Lo ganado y el detalle de cada ciclo cerrado están en <a href="research.html">Research</a> (bloque 8, Detalle).</div>
+ <div class="met" style="margin-top:14px">Esta pantalla muestra los ciclos en carrera. Los que pasaron Y máx se siguen en Post-ventana. Lo ganado y el detalle de cada ciclo cerrado están en <a href="research.html">Research</a> (bloque 8, Detalle).</div>
  <div class="met"><b>Método BETA.</b> Arranque = sorteo siguiente a la última salida del dígito más atrasado (Y = 1). Cada dígito distinto nuevo ocupa el lugar X y tiene α = log(Y) ÷ log(X); el 1º tiene α = 1 (el 9º también por log). β N = log(sorteo del último repetido antes del nuevo distinto) ÷ log(N); solo existe si hubo repetidos. Se cancela si algún α o algún β llega a 2 o más (confirmado por Luis); regla 3 opcional con el interruptor. Al salir el 9º distinto: β máx = el mayor β entre β 2 y β 8; β virtual 8 = (2 − β máx) ÷ β máx + β máx; β virtual 9 = (2 − β virtual 8) ÷ β virtual 8 + β virtual 8; β virtual 10 = (2 − β virtual 9) ÷ β virtual 9 + β virtual 9; Y máx = 10<sup>β virtual 10</sup> redondeado hacia arriba. Ventana de juego: 11 sorteos, del Y mín (= Y máx − 10) al Y máx; el Y máx es el último sorteo que se juega. Reglas de oro: algún α ≥ 2 o algún β ≥ 2, y 8 distintos seguidos al principio (la de 5 es opcional). Paga 7 veces lo apostado. Esta app es independiente del Análisis actual.</div>
 </div>
 <script src="nac-core.js"></script>
@@ -195,7 +195,7 @@ function render1(f){
  for(const T of (SEL==="todos"?TS:TS.filter(t=>t.id===SEL)))for(let i=0;i<20;i++){const s=LN.sim(T.data,i,f);
   if(s.ep)R.push({T,pos:i,dig:s.ep.dig,A:s.ep.A,arr:s.ep.arr,L:s.ep.L});
   else if(s.saleEp)R.push({T,pos:i,dig:s.saleEp.dig,A:s.saleEp.A,arr:s.saleEp.arr,L:s.saleEp.L,salio:true,Ys:s.saleEp.Ys,dentro:s.saleEp.dentro});
-  s.cer.forEach(c=>{Cer.push(Object.assign({T},c));if(c.tipo==="ventana"&&!c.post)R.push({T,pos:i,dig:c.dig,A:LN.analizar(T.data.slice(c.L+1).map(x=>x[f][i])),arr:c.arr,L:c.L,pv:true})})}
+  s.cer.forEach(c=>{Cer.push(Object.assign({T},c))})}
  R.forEach(r=>{if(!r.pv)ENJ.push(Object.assign({f},r))});
  R.sort((a,b)=>ORDE*(rango(a)-rango(b))||a.T.nombre.localeCompare(b.T.nombre)||a.pos-b.pos);Cer.forEach(c=>SUM.push(Object.assign({f},c)));
  if(!R.length){$("lista-"+f).innerHTML='<div class="vac">Ninguna fila está en análisis por ahora (se entra '+(LN.reglas.ent==='A'?'al llegar a '+LIM+' sorteos sin salir':'5 sorteos antes de Y mín, cuando ya salieron los 9 distintos')+').</div>';$("calc-"+f).innerHTML=""}
@@ -279,17 +279,8 @@ function pintar(){
   h+=`<div class="h2" style="font-size:16px;margin-top:14px">${e[1]} <span style="font-weight:400;color:#555">· ${g.length}</span></div>`+g.map(x=>card(x.r)).join("")}
  if(!h)h='<div class="vac" style="background:#fff;border-radius:10px">Hoy no hay ningún ciclo en carrera antes de Y máx.</div>';
  $("juego").innerHTML=h;h="";
- const PR=L.filter(x=>x.k==="p");
- const dms=PS.map(c=>c.post.Ys-c.A.v2),prom=dms.length?(dms.reduce((a,b)=>a+b,0)/dms.length).toFixed(1).replace(".",","):"–";
- $("npost").textContent="· "+(PV.length+PR.length+PS.length);
- $("rpost").innerHTML=`<div class="ro"><span>Pasó Y máx, todavía no salió</span><b>${PV.length+PR.length}</b></div><div><span>Ya salieron después de Y máx</span><b>${PS.length}</b></div><div><span>Demora promedio después de Y máx</span><b>${prom}</b><small>sorteos</small></div>`;
- h+=PV.map(cardPV).join("")+PR.map(x=>card(x.r)).join("");
- if(PS.length){const dm=PS.map(c=>c.post.Ys-c.A.v2),pr=dm.reduce((a,b)=>a+b,0)/dm.length;
-  h+=`<div class="h2" style="font-size:16px;margin-top:18px">Ya salieron después de Y máx <span style="font-weight:400;color:#555">· ${PS.length}</span></div><p class="qq">Cuántos sorteos después de Y máx salió el dígito.</p>
-  <div class="tw"><table><thead><tr><th>Turno</th><th>Cifra</th><th>Posición</th><th>Dígito</th><th>Ventana</th><th>Salió en</th><th>Demora después de Y máx</th></tr></thead><tbody>`+
-  PS.slice().sort((a,b)=>b.post.fecha.localeCompare(a.post.fecha)).map(c=>`<tr><td>${c.T.nombre}</td><td>${c.f==="u"?"Unidades":"Decenas"}</td><td>${c.pos+1}</td><td><b>${c.dig}</b></td><td>${c.A.v1} a ${c.A.v2}</td><td>sorteo ${c.post.Ys} (${fmt(c.post.fecha)})</td><td><b>${c.post.Ys-c.A.v2}</b> sorteos</td></tr>`).join("")+`</tbody></table></div>`}
- if(!h)h='<div class="vac" style="background:#fff;border-radius:10px">Todavía no hay ciclos que hayan pasado Y máx.</div>';
- $("post").innerHTML=h;return;
+ const npv=PV.length+L.filter(x=>x.k==="p").length;
+ $("post").innerHTML=npv?`<div class="vac" style="background:#fbf1ef;border:2px solid #B03A2E;border-radius:10px;text-align:left">⌛ Hay <b>${npv}</b> ${npv===1?"caso que pasó":"casos que pasaron"} Y máx sin salir. Se siguen en la app <a href="post-ventana.html"><b>Post-ventana ›</b></a></div>`:"";return;
  $("juego").innerHTML=h}
 function elegir(){
  const T=TS.find(t=>t.id===SEL);

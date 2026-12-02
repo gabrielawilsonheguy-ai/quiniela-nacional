@@ -15,7 +15,7 @@ function parse(j){const s=j&&j.sorteos||{},M={};
  for(const iso of Object.keys(s)){const o=s[iso];if(!o||typeof o!=="object")continue;
   for(const k of Object.keys(o)){const p=o[k];
    if(Array.isArray(p)&&p.length===20&&p.every(x=>/^\d{2,4}$/.test(String(x)))){
-    (M[k]=M[k]||[]).push({k:iso,f:fmt(iso),u:p.map(x=>String(x).slice(-1)).join(""),d:p.map(x=>String(x).slice(-2,-1)).join("")})}}}
+    (M[k]=M[k]||[]).push({k:iso,f:fmt(iso),u:p.map(x=>String(x).slice(-1)).join(""),d:p.map(x=>String(x).slice(-2,-1)).join(""),n:p.map(x=>String(x).padStart(4,"0"))})}}}
  const keys=Object.keys(M).sort((a,b)=>{const i=ORD.indexOf(a),j2=ORD.indexOf(b);return(i<0?99:i)-(j2<0?99:j2)||a.localeCompare(b)});
  return keys.map(k=>({id:k,nombre:nom(k),hora:HORA[k]||"",data:M[k].sort((a,b)=>a.k.localeCompare(b.k))}))}
 const STK=[8100,9800,11800,14300,17200,20800,25100,30300,36500,44000,53200],PAGA=7;
@@ -97,6 +97,8 @@ function sim(data,i,f){
    if(seen>=10&&dist.size>=9){const A=analizar(serie(L,n-1));R.cancR=!!A.canc;if(R.cancR){R.estado="Cancelado por regla";R.proc=false;R.ana=false}
     if(!A.canc&&A.v1!==undefined){R.v1=A.v1;R.v2=A.v2;R.Y=A.Y;
      if(R.proc&&reglas.ent==="B"){const fa=A.v1-ANTES-R.gap;if(fa>0)R.estado="Entra en "+fa+" sort."}}}}}
+ if(R){for(const c of cer){if(c.tipo!=="ventana")continue;let sal=false;for(let k=c.t+1;k<n;k++)if(data[k][f][i]===c.dig){sal=true;break}
+  if(!sal){const dp=n-1-c.L-c.A.v2;R.pv=(R.pv||[]).concat([{dig:c.dig,v1:c.A.v1,v2:c.A.v2,dp}]);R.estado+=`<div style="margin-top:4px;font-size:11px;line-height:1.25;color:#B03A2E;font-weight:700;white-space:normal">Post-ventana: el ${c.dig} lleva ${dp} sorteo${dp===1?"":"s"} después de Y máx (ventana ${c.A.v1}–${c.A.v2})</div>`}}}
  let epv=null;
  if(ep&&R&&R.ana)epv=Object.assign({},ep,{A:analizar(serie(ep.L,n-1))});
  const saleEp=cer.find(c=>c.tipo==="salio"&&c.t===n-1)||null;

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Post-ventana · Quiniela Nacional</title>
+<meta name="theme-color" content="#1B2A4A">
+<link rel="manifest" href="manifest-post.json">
+<link rel="icon" type="image/png" sizes="32x32" href="npost-32.png">
+<link rel="apple-touch-icon" href="npost-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Post-ventana">
+<style>
+:root{--navy:#1B2A4A;--gold:#C9A84C;--bg:#E8E6DF;--card:#F5F3EE;--line:#D8D4C8;--red:#B03A2E;--ok:#2E7D4F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--navy);font-family:-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--navy);color:#fff;padding:8px 14px;border-bottom:3px solid var(--gold);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header h1{font:700 18px Georgia,serif;margin:0}header small{display:block;color:#cfd6e6;font-size:11px}
+.btn{border:1px solid var(--navy);background:var(--card);color:var(--navy);padding:5px 10px;border-radius:8px;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block;white-space:nowrap}
+.btn.on{background:var(--navy);color:#fff}
+header .hb{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.wrap{padding:10px 14px 30px;max-width:1400px;margin:auto}
+.tur{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}.tur .btn small{font-size:10px;opacity:.7}
+.tur .bd{display:inline-block;margin-left:6px;background:#F4A340;color:#4A2300;border-radius:9px;padding:0 6px;font:700 11px sans-serif;font-style:normal}
+h2{font:700 19px Georgia,serif;margin:18px 0 2px}.q{font-size:13px;color:#555;margin:0 0 8px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:8px 0}
+.kpi div{background:#fff;border:2px solid var(--gold);border-radius:12px;padding:9px 12px}.kpi div.ro{border-color:var(--red)}
+.kpi span{display:block;font-size:13px;font-weight:700}.kpi b{display:block;font:700 28px Georgia,serif}.kpi .ro b{color:var(--red)}.kpi small{font-size:12px;color:#555}
+.tw{overflow-x:auto;background:#fff;border-radius:10px;border:1px solid var(--line)}
+table{border-collapse:collapse;font-size:13px;width:100%}
+th{background:var(--navy);color:#fff;padding:6px 8px;text-align:left;white-space:nowrap;position:sticky;top:0}
+td{padding:6px 8px;border-bottom:1px solid #e3e0d6;vertical-align:top}
+td.dg{font:700 20px Georgia,serif;text-align:center}
+td.big{font:700 22px Georgia,serif;color:var(--red);text-align:center;white-space:nowrap}
+td.big small{display:block;font:400 11px -apple-system,sans-serif;color:#555}
+.st{display:flex;gap:3px;flex-wrap:wrap;min-width:260px}
+.st div{border:1px solid #ccc;border-radius:5px;padding:2px 4px;font-size:11px;text-align:center;min-width:30px;background:#fff}
+.st div b{display:block;font-size:14px}
+.st .w{background:#f7efd6;border-color:#d9c27a}.st .x{background:#f6dcd7;border-color:#d9a39a}.st .s{background:#d8eedf;border-color:var(--ok);font-weight:700}
+.cal{font-size:12px;color:#444;line-height:1.6;background:#faf8f3;padding:8px 10px}
+.cd{background:#fff;border:2px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:14px}.cd.ok{border-color:var(--ok)}
+.cd .tp{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}.cd .tt{font-size:17px;font-weight:700}.cd .tt small{font-weight:400;color:#555}.cd .dg{font:700 22px Georgia,serif}
+.cd .sb{font-size:13px;color:#444;margin-top:3px}.cd .dem{text-align:right}.cd .dem b{font:700 30px Georgia,serif;color:var(--red)}.cd.ok .dem b{color:var(--ok)}.cd .dem small{display:block;font-size:12px;color:#555}
+.pl{overflow-x:auto;margin:10px 0 6px;border:1px solid var(--line);border-radius:8px}
+.pl table{border-collapse:collapse;width:auto;font-family:ui-monospace,Menlo,Consolas,monospace}
+.pl th{position:static;background:var(--navy);color:#fff;font-size:11px;padding:3px 0;min-width:34px;text-align:center;font-weight:700;border-right:1px solid #2c3e66}
+.pl th.fe{font-weight:400;font-size:10px;background:#2c3e66}.pl th.lab{background:var(--navy);min-width:62px;padding:3px 6px;text-align:left;position:sticky;left:0;z-index:1}
+.pl tbody th.lab{background:#F5F3EE;color:var(--navy)}
+.pl td{text-align:center;font-size:17px;padding:7px 0;border-right:1px solid #eee;position:relative;height:46px}
+.pl td i{position:absolute;bottom:1px;left:0;right:0;font-size:9px;font-style:normal;color:#8a6d1c}
+.pl .circ{display:inline-block;width:26px;height:26px;line-height:24px;border:1.5px solid var(--navy);border-radius:50%}
+.pl .tach{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;color:#888}
+.pl th.ven{background:#a8861f}.pl td.ven{background:#f7efd6}.pl th.pos{background:var(--red)}.pl td.pos{background:#f6dcd7}.pl th.sal{background:var(--ok)}.pl td.sal{background:#d8eedf;font-weight:700;outline:2px solid var(--ok);outline-offset:-3px}
+.pl th.arr,.pl td.arr{background:#eee;color:#666}
+.bt{display:flex;gap:8px;margin-top:6px}.gr{overflow-x:auto;margin-top:10px}.cal{font-size:12px;color:#444;line-height:1.6;background:#faf8f3;padding:8px 10px;margin-top:8px;border-radius:8px}
+.ley{font-size:12px;color:#555;margin:2px 0 10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.ley span{display:inline-flex;align-items:center;gap:4px}.ley i{display:inline-block;width:14px;height:14px;border-radius:3px}
+.vac{background:#fff;border-radius:10px;padding:16px;text-align:center;color:#555}
+.met{font-size:12px;color:#555;margin-top:14px;line-height:1.5}
+
+#inf{display:none}body.vinf>*:not(#inf){display:none!important}body.vinf #inf{display:block;background:#fff}
+#inf .tb{position:sticky;top:0;background:#1B2A4A;padding:8px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;z-index:5}#inf .tb span{color:#cfd6e6;font-size:12px}
+#inf .hoja{max-width:190mm;margin:0 auto;padding:10mm 0;font-family:"DejaVu Sans",Arial,sans-serif;color:#222;font-size:9pt;line-height:1.4}
+#inf h1{font:700 18pt Georgia,serif;color:#1B2A4A;margin:0}#inf h2{font:700 13pt Georgia,serif;color:#1B2A4A;border-bottom:2px solid #C9A84C;padding-bottom:1.5mm;margin:5mm 0 2.5mm}
+#inf h3{font:700 10.5pt Georgia,serif;color:#1B2A4A;margin:2mm 0 .8mm}#inf p{margin:0 0 1.5mm}#inf .sub{color:#555;font-size:9pt;margin-top:1mm}
+#inf .fi{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin:4mm 0}#inf .fi div{border:1.5px solid #C9A84C;border-radius:2mm;padding:2mm 2.5mm}#inf .fi span{display:block;font-size:7.5pt;color:#555}#inf .fi b{font:700 12pt Georgia,serif;color:#1B2A4A}#inf .fi .r{border-color:#B03A2E}#inf .fi .r b{color:#B03A2E}#inf .fi .g{border-color:#2E7D4F}#inf .fi .g b{color:#2E7D4F}
+#inf .box{background:#F5F3EE;border-left:3px solid #C9A84C;padding:2.5mm 3.5mm;margin:3mm 0}
+#inf table{border-collapse:collapse;width:100%;margin:1mm 0 2mm;font-size:8pt}#inf th,#inf td{border:.6px solid #cfcabd;padding:.6mm 1.5mm;text-align:center;position:static}#inf th{background:#1B2A4A;color:#fff}#inf td.b,#inf .b{font-weight:700}#inf tr.hl td{background:#fbeee0;font-weight:700}
+#inf .pl{table-layout:fixed;font-family:"DejaVu Sans Mono",Menlo,monospace;margin-bottom:3mm}#inf .pl th,#inf .pl td{padding:.8mm 0;font-size:7pt}#inf .pl th.lab{width:15mm;text-align:left;padding-left:1.5mm}
+#inf .pl td{font-size:9pt;height:7mm;position:relative}#inf .pl td.fe,#inf .pl td.nu{font-size:6.8pt;height:auto}#inf .pl i{position:absolute;bottom:0;left:0;right:0;font-size:5.5pt;font-style:normal;color:#8a6d1c}
+#inf .circ{display:inline-block;width:5mm;height:5mm;line-height:4.6mm;border:1px solid #1B2A4A;border-radius:50%}#inf .tach{text-decoration:line-through;text-decoration-color:#B03A2E;color:#888}
+#inf .ven{background:#f7efd6}#inf th.ven{background:#a8861f}#inf .pos{background:#f6dcd7}#inf th.pos{background:#B03A2E}#inf .arr{background:#eee}#inf th.arr{background:#777}#inf .sal{background:#d8eedf;font-weight:700}#inf th.sal{background:#2E7D4F}
+#inf .ley{font-size:7.5pt;color:#555;display:flex;gap:4mm;flex-wrap:wrap;margin:1mm 0 2mm}#inf .ley i{display:inline-block;width:3mm;height:3mm;vertical-align:middle;margin-right:1mm}
+#inf .f{font-family:Georgia,serif;font-size:10pt;text-align:center;border:1px solid #d8d4c8;border-radius:2mm;padding:1.2mm;margin:1mm 0}
+#inf .s2 th,#inf .s2 td{padding:.35mm 1.5mm;font-size:7.6pt}#inf .s2 p{font-size:8.2pt;margin:0 0 .8mm}#inf .s2 h2{margin-top:0}#inf .s2 .f{padding:.8mm;margin:.8mm 0;font-size:9.5pt}#inf .s2 h3{margin:1.6mm 0 .6mm}
+#inf .two{display:grid;grid-template-columns:62mm 1fr;gap:6mm}#inf .gr{height:240mm}#inf .foot{font-size:7pt;color:#888;margin-top:3mm}
+@media print{@page{size:A4;margin:12mm 12mm 14mm}body{background:#fff}.noprint{display:none!important}#inf .hoja{max-width:none;padding:0}#inf .pg{page-break-after:always;break-after:page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<header><div><h1>Post-ventana · Quiniela Nacional</h1><small>Casos que llegaron a Y máx sin que saliera el dígito · se siguen hasta que sale · <span id="est"></span></small></div>
+<div class="hb"><a class="btn" href="index.html">‹ Inicio</a><a class="btn" href="analisis-beta.html">β Análisis ›</a><a class="btn" href="research.html">Research ›</a></div></header>
+<div class="wrap">
+ <div class="tur" id="tur"></div>
+ <div class="kpi" id="kpi"></div>
+
+ <h2>1 · En seguimiento <span id="n1" style="font-weight:400;font-size:15px;color:#555"></span></h2>
+ <p class="q">Pasaron Y máx y el dígito todavía no salió. Cada caso tiene su planilla sorteo por sorteo desde el arranque, como en Seguimiento.</p>
+ <div class="ley"><span><i style="background:#eee"></i>sorteo 0: última salida del dígito</span><span><b style="display:inline-block;width:16px;height:16px;border:1.5px solid #1B2A4A;border-radius:50%"></b>nuevo distinto (1º a 9º)</span><span><i style="background:#f7efd6"></i>ventana</span><span><i style="background:#f6dcd7"></i>después de Y máx</span><span><i style="background:#d8eedf;outline:2px solid #2E7D4F"></i>salió el dígito</span></div>
+ <div id="abiertos"></div>
+
+ <h2>2 · Ya salieron después de Y máx <span id="n2" style="font-weight:400;font-size:15px;color:#555"></span></h2>
+ <p class="q">Cuántos sorteos después de Y máx salió el dígito (la demora). En verde, el sorteo en que salió.</p>
+ <div id="salidos"></div>
+
+ <div class="met">Se toman los ciclos que entraron a Análisis, no fueron cancelados por ninguna regla y llegaron a Y máx sin salir. La demora se cuenta en sorteos después de Y máx (por ejemplo, si Y máx es 93 y sale en el 95, la demora es 2). La entrada a Análisis y la regla 3 son las mismas que elegiste en β Análisis.</div>
+</div>
+<script src="nac-core.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=LN.fmt,n5=x=>x.toFixed(5).replace(".",","),mon=x=>x.toLocaleString("es-AR");
+let TS=[],SEL="todos",OPEN=new Set();
+window.tg=k=>{OPEN.has(k)?OPEN.delete(k):OPEN.add(k);render()};
+function casos(){
+ const out=[];
+ for(const T of (SEL==="todos"?TS:TS.filter(t=>t.id===SEL)))for(const f of["u","d"])for(let i=0;i<20;i++){
+  const s=LN.sim(T.data,i,f),D=T.data,n=D.length;
+  for(const c of s.cer){if(c.tipo!=="ventana")continue;const A=c.A;
+   let te=-1;for(let k=c.t+1;k<n;k++)if(D[k][f][i]===c.dig){te=k;break}
+   const Yhoy=n-1-c.L,Ys=te>=0?te-c.L:null;
+   out.push({T,f,i,dig:c.dig,L:c.L,arr:c.arr,A,Ys,Yhoy,dem:Ys!==null?Ys-A.v2:Yhoy-A.v2,abierto:te<0,key:T.id+f+i+c.L})}}
+ return out}
+const P=i=>String(i+1).padStart(2,"0"),dm2=k=>{const[a,b,c]=k.split("-");return c+"/"+b};
+function pchip(xs,ys){const n=xs.length,h=[],d=[];for(let i=0;i<n-1;i++){h.push(xs[i+1]-xs[i]);d.push((ys[i+1]-ys[i])/h[i])}
+ const m=new Array(n).fill(0);
+ if(n===2){m[0]=m[1]=d[0]}else{
+  for(let i=1;i<n-1;i++){if(d[i-1]*d[i]>0){const w1=2*h[i]+h[i-1],w2=h[i]+2*h[i-1];m[i]=(w1+w2)/(w1/d[i-1]+w2/d[i])}}
+  const ends=(h0,h1,d0,d1)=>{let v=((2*h0+h1)*d0-h0*d1)/(h0+h1);if(Math.sign(v)!==Math.sign(d0))v=0;else if(Math.sign(d0)!==Math.sign(d1)&&Math.abs(v)>3*Math.abs(d0))v=3*d0;return v};
+  m[0]=ends(h[0],h[1],d[0],d[1]);m[n-1]=ends(h[n-2],h[n-3],d[n-2],d[n-3])}
+ return x=>{let i=0;while(i<n-2&&x>xs[i+1])i++;const t=(x-xs[i])/h[i],t2=t*t,t3=t2*t;
+  return(2*t3-3*t2+1)*ys[i]+(t3-2*t2+t)*h[i]*m[i]+(-2*t3+3*t2)*ys[i+1]+(t3-t2)*h[i]*m[i+1]}}
+// Gráfico de escalera: misma escala en X e Y (α = 1 a 45°)
+function grafico(r){const A=r.A,u=9,ml=50,mt=24,mr=210,mb=86;
+ const ymax=Math.max(A.Yact,A.Y||0,...A.D.map(z=>z.y))+4,xmax=10,top=Math.ceil(ymax/5)*5;
+ const W=ml+xmax*u+mr,H=mt+top*u+mb,X=x=>ml+x*u,Y=y=>mt+(top-y)*u;
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="sans-serif">`;
+ s+=`<text x="${ml}" y="14" font-size="11" font-weight="700" fill="#1B2A4A">${r.T.nombre} · Pos ${P(r.pos)} · dígito faltante ${r.dig} (misma escala en X e Y)</text>`;
+ const bset=new Set(A.B.map(b=>b.S));
+ for(let y=0;y<=top;y++){const m=y%5===0;s+=`<line x1="${ml}" x2="${X(xmax)}" y1="${Y(y)}" y2="${Y(y)}" stroke="${m?'#ccc':'#eee'}"/>`;if(y>0){const rb=bset.has(y);s+=`<text x="${ml-4}" y="${Y(y)+2.4}" font-size="6.5" ${rb?'font-weight="700" ':""}text-anchor="end" fill="${rb?"#B03A2E":"#555"}">${y}</text>`}}
+ for(let x=0;x<=xmax;x++){s+=`<line y1="${Y(0)}" y2="${Y(top)}" x1="${X(x)}" x2="${X(x)}" stroke="#ddd"/>`;if(x>=1)s+=`<text x="${X(x)}" y="${Y(0)+12}" font-size="7.5" text-anchor="middle" fill="#555">${x}º</text>`}
+ s+=`<line x1="${X(0)}" x2="${X(0)}" y1="${Y(0)}" y2="${Y(top)}" stroke="#555"/><line x1="${X(0)}" x2="${X(xmax)}" y1="${Y(0)}" y2="${Y(0)}" stroke="#555"/>`;
+ s+=`<text x="${ml+xmax*u/2}" y="${Y(0)+26}" font-size="10" text-anchor="middle" fill="#333">X · n° distinto</text>`;
+ s+=`<text transform="translate(10,${mt+top*u/2}) rotate(-90)" font-size="10" text-anchor="middle" fill="#333">Y · sorteo</text>`;
+ // referencias Y=X (piso) e Y=X² (cancela)
+ s+=`<line x1="${X(1)}" y1="${Y(1)}" x2="${X(Math.min(xmax,top))}" y2="${Y(Math.min(xmax,top))}" stroke="#7a8296" stroke-dasharray="4 3"/>`;
+ let pp="";for(let x=1;x<=xmax+1e-9;x+=0.1){const y=x*x;if(y>top)break;pp+=(pp?"L":"M")+X(x)+","+Y(y)}
+ s+=`<path d="${pp}" fill="none" stroke="#B03A2E" stroke-dasharray="4 3"/>`;
+ // ventana de juego (Y mín a Y máx)
+ if(A.v1!==undefined){s+=`<rect x="${X(0)}" y="${Y(A.v2)}" width="${xmax*u}" height="${(A.v2-A.v1)*u}" fill="#C9A84C" fill-opacity="0.18"/><line x1="${X(0)}" x2="${X(xmax)}" y1="${Y(A.v2)}" y2="${Y(A.v2)}" stroke="#a8861f" stroke-width="1.4"/><text x="${X(xmax)+4}" y="${Y(A.v2)+3}" font-size="9" font-weight="700" fill="#a8861f">Y máx = ${A.Y} (último sorteo que se juega)</text><line x1="${X(0)}" x2="${X(xmax)}" y1="${Y(A.v1)}" y2="${Y(A.v1)}" stroke="#a8861f" stroke-dasharray="3 2"/><text x="${X(xmax)+4}" y="${Y(A.v1)+3}" font-size="9" fill="#a8861f">Y mín = ${A.v1}</text>`}
+ // escalera
+ const D=A.D;let pts=[[1,D[0].y]];
+ for(let i=1;i<D.length;i++){const prev=D[i-1],cur=D[i];if(cur.y-1>prev.y)pts.push([i,cur.y-1]);pts.push([i+1,cur.y])}
+ const lp=pts.map(p=>X(p[0])+","+Y(p[1])).join(" ");
+ s+=`<polyline points="${lp}" fill="none" stroke="#1B2A4A" stroke-width="2"/>`;
+ const ld=D[D.length-1];
+ if(!r.salio&&A.Yact>ld.y)s+=`<line x1="${X(ld.x)}" x2="${X(ld.x)}" y1="${Y(ld.y)}" y2="${Y(A.Yact)}" stroke="#1B2A4A" stroke-width="2" stroke-dasharray="3 3"/>`;
+ // línea punteada dorada en el sorteo del último distinto
+ s+=`<line x1="${X(0)}" x2="${X(xmax)}" y1="${Y(ld.y)}" y2="${Y(ld.y)}" stroke="#C9A84C" stroke-dasharray="2 3"/><text x="${X(xmax)+4}" y="${Y(ld.y)+14}" font-size="9" fill="#a8861f">sorteo ${ld.y} (último distinto)</text>`;
+ // curva β
+ if(A.B.length>=2){const f=pchip(A.B.map(b=>b.N),A.B.map(b=>b.S));let cp="";const x0=A.B[0].N,x1=A.B[A.B.length-1].N;
+  for(let x=x0;x<=x1+1e-9;x+=0.05)cp+=(cp?"L":"M")+X(x)+","+Y(f(x));
+  s+=`<path d="${cp}" fill="none" stroke="#1F7A5C" stroke-width="2"/>`}
+ // alfas (dorado) y betas (rojo)
+ for(const z of D){s+=`<circle cx="${X(z.x)}" cy="${Y(z.y)}" r="3.6" fill="#C9A84C" stroke="#1B2A4A"/>`;
+  s+=`<text x="${X(z.x)+7}" y="${Y(z.y)+3}" font-size="7.5" fill="#1B2A4A">α ${z.x} = ${n5(z.a)}${z.x===9?" (9º: dispara)":""}</text>`}
+ for(const b of A.B){s+=`<line x1="${X(0)}" x2="${X(b.N)}" y1="${Y(b.S)}" y2="${Y(b.S)}" stroke="#B03A2E" stroke-opacity="0.35" stroke-dasharray="2 2"/><circle cx="${X(b.N)}" cy="${Y(b.S)}" r="3.6" fill="#fff" stroke="#B03A2E" stroke-width="1.6"/>`;
+  s+=`<text x="${X(b.N)-7}" y="${Y(b.S)-0.5}" font-size="7.5" font-weight="700" text-anchor="end" fill="#B03A2E">β ${b.N}:</text><text x="${X(b.N)-7}" y="${Y(b.S)+7.5}" font-size="7.5" text-anchor="end" fill="#B03A2E">${n5(b.b)}</text>`}
+ // leyenda
+ const ly=Y(0)+40;
+ s+=`<g font-size="9" fill="#333"><line x1="${ml}" x2="${ml+18}" y1="${ly}" y2="${ly}" stroke="#7a8296" stroke-dasharray="4 3"/><text x="${ml+22}" y="${ly+3}">β = 1 (piso)</text>
+ <line x1="${ml+100}" x2="${ml+118}" y1="${ly}" y2="${ly}" stroke="#B03A2E" stroke-dasharray="4 3"/><text x="${ml+122}" y="${ly+3}">β = 2 (cancela)</text>
+ <line x1="${ml}" x2="${ml+18}" y1="${ly+13}" y2="${ly+13}" stroke="#1B2A4A" stroke-width="2"/><text x="${ml+22}" y="${ly+16}">escalera</text>
+ <line x1="${ml+100}" x2="${ml+118}" y1="${ly+13}" y2="${ly+13}" stroke="#1F7A5C" stroke-width="2"/><text x="${ml+122}" y="${ly+16}">curva β</text>
+ <circle cx="${ml+9}" cy="${ly+26}" r="3.6" fill="#C9A84C" stroke="#1B2A4A"/><text x="${ml+22}" y="${ly+29}">α (sorteo en que sale cada distinto)</text>
+ <circle cx="${ml+9}" cy="${ly+39}" r="3.6" fill="#fff" stroke="#B03A2E" stroke-width="1.6"/><text x="${ml+22}" y="${ly+42}">β (sorteo antes del cambio)</text><rect x="${ml+1}" y="${ly+48}" width="17" height="9" fill="#C9A84C" fill-opacity="0.35" stroke="#a8861f"/><text x="${ml+22}" y="${ly+56}">ventana de juego (Y mín a Y máx, 11 sorteos)</text></g></svg>`;
+ return s}
+function planilla(x){const D=x.T.data,fin=x.abierto?x.Yhoy:x.Ys,A=x.A,nv=new Map(A.D.map(z=>[z.y,z.x]));
+ let h1='<th class="lab">Sorteo</th>',h2='<th class="lab">Fecha</th>',r1=`<th class="lab">Pos ${x.i+1}</th>`;
+ for(let y=0;y<=fin;y++){const t=D[x.L+y];if(!t)continue;const v=t[x.f][x.i];
+  let cl=y===0?"arr":(!x.abierto&&y===x.Ys)?"sal":y>A.v2?"pos":y>=A.v1?"ven":"";
+  const dn=nv.get(y);
+  h1+=`<th class="${cl}">${y}</th>`;h2+=`<th class="${cl} fe">${dm2(t.k)}</th>`;
+  r1+=`<td class="${cl}">${y===0?`<span class="tach">${v}</span>`:dn?`<span class="circ">${v}</span><i>${dn}º</i>`:v}</td>`}
+ return `<div class="pl"><table><thead><tr>${h1}</tr><tr>${h2}</tr></thead><tbody><tr>${r1}</tr></tbody></table></div>`}
+function calc(x){const A=x.A;return `<div class="cal">Distintos: ${A.D.map(z=>`${z.x}º = <b>${z.d}</b> (sorteo ${z.y}, α ${n5(z.a)})`).join(" · ")}<br>β: ${A.B.map(z=>`β${z.N} = ${n5(z.b)} (sorteo ${z.S})`).join(" · ")}<br>β máx = ${n5(A.bmax)} → β virtual 8 = ${n5(A.cad[1])} → β virtual 9 = ${n5(A.cad[2])} → β virtual 10 = ${n5(A.cad[3])} → Y máx = 10<sup>${n5(A.cad[3])}</sup> = ${A.yraw.toFixed(2).replace(".",",")} → <b>${A.Y}</b> · ventana: sorteos <b>${A.v1} a ${A.v2}</b></div>`}
+function tarjeta(x){const D=x.T.data,A=x.A,fv1=D[x.L+A.v1],fv2=D[x.L+A.v2],kg="g"+x.key,kc="c"+x.key;
+ const dem=x.abierto?`<b>${x.dem}</b><small>sorteo${x.dem===1?"":"s"} después de Y máx<br>hoy va el sorteo ${x.Yhoy}</small>`:`<b>${x.dem}</b><small>sorteo${x.dem===1?"":"s"} de demora<br>salió en el ${x.Ys} · ${fmt(D[x.L+x.Ys].k)}</small>`;
+ const ser=D.slice(x.L+1,x.L+1+(x.abierto?x.Yhoy:x.Ys-1)).map(t=>t[x.f][x.i]);
+ const gr=OPEN.has(kg)?`<div class="gr">${grafico({A:LN.analizar(ser),T:x.T,pos:x.i,dig:x.dig,salio:false})}</div>`:"";
+ return `<div class="cd${x.abierto?"":" ok"}"><div class="tp"><div><div class="tt">${x.T.nombre} <small>${x.T.hora||""}</small> · ${x.f==="u"?"Unidades":"Decenas"} · Posición ${x.i+1} · Dígito <span class="dg">${x.dig}</span></div>
+ <div class="sb">Arrancó ${fmt(x.arr)} · Ventana <b>${A.v1} a ${A.v2}</b> (${fv1?fmt(fv1.k):""} al ${fv2?fmt(fv2.k):""}) · Y máx ${A.Y}</div></div><div class="dem">${dem}</div></div>
+ ${planilla(x)}
+ <div class="bt"><button class="btn" onclick="tg('${kg}')">${OPEN.has(kg)?"Ocultar gráfico":"Ver gráfico"}</button><button class="btn" onclick="tg('${kc}')">${OPEN.has(kc)?"Ocultar cálculo":"Ver cálculo"}</button><button class="btn" style="margin-left:auto;background:#1B2A4A;color:#fff" onclick="informe('${x.key}')">🖨 Imprimir caso</button></div>${gr}${OPEN.has(kc)?calc(x):""}</div>`}
+
+function informe(key){const x=casos().find(z=>z.key===key);if(!x)return;
+ const D=x.T.data,A=x.A,v1=A.v1,v2=A.v2,fin=x.abierto?x.Yhoy:x.Ys,cf=x.f==="u"?"Unidades":"Decenas",ci=x.f==="u"?3:2;
+ const c5=(v,k=5)=>v.toFixed(k).replace(".",","),lg=v=>Math.log10(v),fe=k=>fmt(k),ds=k=>{const[a,b,c]=k.split("-");return c+"/"+b},mo=v=>v.toLocaleString("es-AR");
+ const nv=new Map(A.D.map(z=>[z.y,z.x]));
+ const num=y=>{const t=D[x.L+y];return t&&t.n?t.n[x.i]:null},nf=y=>{const v=num(y);return v?v.slice(0,ci)+"<b>"+v[ci]+"</b>"+v.slice(ci+1):""};
+ let bl="";for(let i=0;i<=fin;i+=20){let h1="",h2="",h3="",h4="";
+  for(let y=i;y<=Math.min(fin,i+19);y++){const t=D[x.L+y];if(!t)continue;const v=t[x.f][x.i];
+   const cl=y===0?"arr":(!x.abierto&&y===x.Ys)?"sal":y>v2?"pos":y>=v1?"ven":"";
+   h1+=`<th class="${cl}">${y}</th>`;h2+=`<td class="fe ${cl}">${ds(t.k)}</td>`;h3+=`<td class="nu ${cl}">${nf(y)}</td>`;
+   h4+=`<td class="${cl}">${y===0?`<span class="tach">${v}</span>`:nv.has(y)?`<span class="circ">${v}</span><i>${nv.get(y)}º</i>`:v}</td>`}
+  bl+=`<table class="pl"><tr><th class="lab">Sorteo</th>${h1}</tr><tr><th class="lab">Fecha</th>${h2}</tr>${D[x.L].n?`<tr><th class="lab">Número</th>${h3}</tr>`:""}<tr><th class="lab">${cf==="Unidades"?"Unidad":"Decena"}</th>${h4}</tr></table>`}
+ const ta=A.D.map(z=>`<tr><td>${z.x}º</td><td class="b">${z.d}</td><td>${z.y}</td><td>${fe(D[x.L+z.y].k)}</td><td>log ${z.y} = ${c5(lg(z.y))}</td><td>log ${z.x} = ${z.x>1?c5(lg(z.x)):"0"}</td><td class="b">${c5(z.a)}</td></tr>`).join("");
+ const tb=A.B.map(z=>`<tr${Math.abs(z.b-A.bmax)<1e-9?' class="hl"':""}><td>β ${z.N}</td><td>${z.S}</td><td>${fe(D[x.L+z.S].k)}</td><td>log ${z.S} = ${c5(lg(z.S))}</td><td>log ${z.N} = ${c5(lg(z.N))}</td><td class="b">${c5(z.b)}</td></tr>`).join("");
+ let st="",pv=A.bmax;["β virtual 8","β virtual 9","β virtual 10"].forEach((nm,k)=>{const q=(2-pv)/pv;st+=`<tr><td>${nm}</td><td>(2 − ${c5(pv)}) ÷ ${c5(pv)} + ${c5(pv)}</td><td>= ${c5(q)} + ${c5(pv)}</td><td class="b">= ${c5(A.cad[k+1])}</td></tr>`;pv=A.cad[k+1]});
+ const ser=D.slice(x.L+1).map(t=>t[x.f][x.i]),nd=k=>new Set(ser.slice(0,k)).size,bmin=Math.min(...A.B.map(z=>z.b));
+ let acc=0,tv="";for(let y=v1;y<=fin;y++){const t=D[x.L+y];if(!t)continue;const pl=LN.stakeY(A,y);acc+=pl;const sal=!x.abierto&&y===x.Ys;
+  tv+=`<tr class="${sal?"sal":y>v2?"pos":"ven"}"><td>${y}</td><td>${fe(t.k)}</td><td>${nf(y)}</td><td class="b">${t[x.f][x.i]}</td><td>${pl?"$ "+mo(pl):"—"}</td><td>${pl?"$ "+mo(acc):"—"}</td><td>${pl?"$ "+mo(pl*LN.PAGA):"—"}</td></tr>`}
+ const total=A.v2-A.v1+1,perd=LN.apuesta(A,A.v2,null).tot||0;
+ // estudio: esperas de toda la base
+ let ng=0,mx=0,mxd="",may=0,desde="9999";const lar=fin;
+ for(const T of TS){if(T.data[0].k<desde)desde=T.data[0].k;for(const f of["u","d"])for(let i=0;i<20;i++){const last={};T.data.forEach((t,k)=>{const g=t[f][i];if(g in last){const gap=k-last[g];ng++;if(gap>mx){mx=gap;mxd=`${T.nombre} · ${f==="u"?"Unidades":"Decenas"} · Pos ${i+1} · dígito ${g}`}if(gap>=lar&&!(T===x.T&&f===x.f&&i===x.i&&last[g]===x.L))may++}last[g]=k})}}
+ const fq={};D.forEach(t=>{const g=t[x.f][x.i];fq[g]=(fq[g]||0)+1});const ot=Object.keys(fq).filter(g=>g!==x.dig).map(g=>fq[g]);
+ const svg=grafico({A:LN.analizar(ser.slice(0,x.abierto?x.Yhoy:x.Ys-1)),T:x.T,pos:x.i,dig:x.dig,salio:false}).replace(/width="[\d.]+" height="[\d.]+"/,'width="100%" height="100%" preserveAspectRatio="xMidYMin meet"');
+ const est=x.abierto?`<b>sorteo ${x.Yhoy}</b><span>${x.dem} después de Y máx, sin salir</span>`:`<b>salió en el ${x.Ys}</b><span>${x.dem} sorteos después de Y máx</span>`;
+ const html=`<div class="pg">
+<h1>Caso en estudio: ${x.T.nombre} · ${cf} · Posición ${x.i+1} · Dígito ${x.dig}</h1>
+<div class="sub">Proyecto LW · Quiniela Nacional (Quiniela de la Ciudad) · Método α y β (Manual BETA) · datos hasta el ${fe(D[D.length-1].k)} · impreso el ${new Date().toLocaleDateString("es-AR")}</div>
+<div class="fi"><div><span>Última salida del ${x.dig}</span><b>${fe(D[x.L].k)}</b></div><div><span>Arranque (sorteo 1)</span><b>${fe(D[x.L+1].k)}</b></div>
+<div><span>Ventana (Y mín a Y máx)</span><b>${v1} a ${v2}</b><span>${fe(D[x.L+v1].k)} al ${fe(D[x.L+v2].k)}</span></div><div class="${x.abierto?"r":"g"}"><span>${x.abierto?"Hoy":"Resultado"}</span>${est}</div></div>
+<div class="box"><b>Qué pasó:</b> el ciclo juntó los 9 distintos en el sorteo ${A.D[8].y} (${fe(D[x.L+A.D[8].y].k)}), no cumplió ninguna regla de cancelación y el método fijó la ventana en los sorteos ${v1} a ${v2}. En los ${total} sorteos de la ventana el ${x.dig} no salió${x.abierto?`, y sigue sin salir ${x.dem} sorteo${x.dem===1?"":"s"} después de Y máx.`:`; salió en el sorteo ${x.Ys} (${fe(D[x.L+x.Ys].k)}), ${x.dem} sorteo${x.dem===1?"":"s"} después de Y máx.`}</div>
+<h2>1 · Planilla de seguimiento</h2><p>Una columna por sorteo, desde la última salida del ${x.dig} (sorteo 0)${x.abierto?" hasta hoy":" hasta que volvió a salir"}.${D[x.L].n?` En "Número" está el número completo del puesto ${x.i+1}; la cifra en negrita es la ${cf==="Unidades"?"unidad":"decena"}.`:""}</p>
+<div class="ley"><span><i style="background:#eee"></i>sorteo 0: última salida (tachado)</span><span><i style="border:1px solid #1B2A4A;border-radius:50%"></i>nuevo distinto (1º a 9º)</span><span><i style="background:#f7efd6"></i>ventana</span><span><i style="background:#f6dcd7"></i>después de Y máx</span><span><i style="background:#d8eedf"></i>salió el dígito</span></div>${bl}</div>
+<div class="pg s2"><h2>2 · Cómo se definió la ventana, paso a paso</h2>
+<h3>Definiciones</h3><p><b>Y</b> = número de sorteo contado desde el arranque (el sorteo siguiente a la última salida del dígito es Y = 1). <b>X</b> = número de distinto (1º, 2º, … 9º): cada vez que en la fila aparece un dígito que todavía no había salido en el ciclo. Los logaritmos son en base 10.</p>
+<h3>Paso 1 · α de cada distinto</h3><div class="f">α X = log(Y) ÷ log(X)</div>
+<table><tr><th>Distinto (X)</th><th>Dígito</th><th>Sorteo (Y)</th><th>Fecha</th><th>log Y</th><th>log X</th><th>α</th></tr>${ta}</table><p>α 1 vale 1 por definición. <b>α máx = ${c5(A.amax)}</b>.</p>
+<h3>Paso 2 · β (donde empiezan a repetirse números)</h3><div class="f">β N = log(S) ÷ log(N)</div><p>S = último sorteo con número repetido antes de que salga el distinto N+1.</p>
+<table><tr><th>β</th><th>Sorteo (S)</th><th>Fecha</th><th>log S</th><th>log N</th><th>β</th></tr>${tb}</table><p><b>β máx = ${c5(A.bmax)}</b>: el mayor β (resaltado).</p>
+<h3>Paso 3 · β virtuales</h3><div class="f">β virtual = (2 − β anterior) ÷ β anterior + β anterior</div><table><tr><th></th><th>Cuenta</th><th></th><th>Resultado</th></tr>${st}</table>
+<h3>Paso 4 · Y máx, Y mín y ventana</h3><div class="f">Y máx = 10<sup>β virtual 10</sup> = 10<sup>${c5(A.cad[3])}</sup> = ${A.yraw.toFixed(2).replace(".",",")} → redondeado hacia arriba = <b>${A.Y}</b></div>
+<div class="f">Y mín = Y máx − 10 = ${A.Y} − 10 = <b>${v1}</b> · Ventana = sorteos <b>${v1} a ${v2}</b> (${total} sorteos)</div>
+<h3>Paso 5 · Reglas de cancelación (ninguna se cumplió)</h3><table><tr><th>Regla</th><th>Valor del caso</th><th>¿Cancela?</th></tr>
+<tr><td>α llega a 2 o más</td><td>α máx = ${c5(A.amax)}</td><td>No</td></tr><tr><td>β llega a 2 o más</td><td>β máx = ${c5(A.bmax)}</td><td>No</td></tr><tr><td>β menor que 1</td><td>β mínimo = ${c5(bmin)}</td><td>No</td></tr>
+<tr><td>8 distintos en los 8 primeros sorteos (siempre)</td><td>${nd(8)} distintos en los 8 primeros</td><td>No</td></tr><tr><td>Regla 3: 5 distintos en los 5 primeros (opcional)</td><td>${nd(5)} distintos en los 5 primeros</td><td>${LN.reglas.r3?"No":"No (regla apagada)"}</td></tr></table></div>
+<div class="pg"><h2>3 · Gráfico del caso</h2><div class="two"><div>
+<p><b>Cómo leerlo.</b> En horizontal, el número de distinto (1º a 10º). En vertical, el sorteo (Y). Misma escala en los dos ejes.</p><p>● <b>Puntos dorados:</b> sorteo en que salió cada distinto (α).</p><p>○ <b>Puntos rojos:</b> último sorteo repetido antes de cada distinto nuevo (β).</p>
+<p><b>Línea negra:</b> la escalera del ciclo. <b>Línea verde:</b> la curva β.</p><p><b>Líneas punteadas:</b> β = 1 (piso) y β = 2 (cancela).</p><p><b>Banda dorada:</b> la ventana (Y mín ${v1} a Y máx ${v2}). La línea punteada vertical llega hasta el sorteo ${x.abierto?x.Yhoy:x.Ys-1}.</p></div><div class="gr">${svg}</div></div></div>
+<div><h2>4 · La ventana y después</h2><table><tr><th>Sorteo</th><th>Fecha</th><th>Número</th><th>${cf==="Unidades"?"Unidad":"Decena"}</th><th>Apuesta</th><th>Acumulado</th><th>Premio si salía (×${LN.PAGA})</th></tr>${tv}</table>
+<p>Si se hubiera jugado toda la ventana sin acierto, la pérdida sería de <b>$ ${mo(perd)}</b>.</p>
+<h2>5 · Lo que muestra el estudio</h2>
+<p><b>1. Comparado con toda la base</b> (todos los turnos, Unidades y Decenas, 20 posiciones y 10 dígitos desde el ${fe(desde)}; ${mo(ng)} esperas terminadas): esta espera ${x.abierto?"lleva":"duró"} <b>${lar} sorteos</b>. ${may?`Hay ${may} espera${may===1?"":"s"} terminada${may===1?"":"s"} de ${lar} sorteos o más.`:"Ninguna espera terminada llegó a ese largo."} La más larga terminada fue de <b>${mx} sorteos</b> (${mxd}).</p>
+<p><b>2. Frecuencia del ${x.dig} en esa posición:</b> salió ${fq[x.dig]||0} veces en ${D.length} sorteos; los otros dígitos, entre ${Math.min(...ot)} y ${Math.max(...ot)} veces.</p>
+<div class="box"><b>Para conversar:</b> ¿qué tienen en común los casos que pasan la ventana? · ¿cuánta demora después de Y máx muestran (app Post-ventana)? · No se cambian reglas hasta tener más casos confirmados.</div>
+<div class="foot">Datos: base automática de la Quiniela de la Ciudad (ex-Nacional), turno ${x.T.nombre} ${x.T.hora||""}. Cálculos con el mismo motor de las apps (nac-core.js).</div></div>`;
+ let o=$("inf");if(!o){o=document.createElement("div");o.id="inf";document.body.appendChild(o)}
+ o.innerHTML=`<div class="tb noprint"><button class="btn" style="background:#C9A84C;color:#1B2A4A;border-color:#C9A84C;font-weight:700" onclick="window.print()">🖨 Imprimir / Guardar PDF</button><button class="btn" onclick="document.body.classList.remove('vinf')">✕ Cerrar</button><span>Para guardar como PDF, en la ventana de impresión elegí "Guardar como PDF".</span></div><div class="hoja">${html}</div>`;
+ document.body.classList.add("vinf");window.scrollTo(0,0)}
+function render(){
+ const C=casos(),Ab=C.filter(x=>x.abierto).sort((a,b)=>b.dem-a.dem),Sa=C.filter(x=>!x.abierto).sort((a,b)=>b.Ys+b.L-(a.Ys+a.L));
+ const dm=Sa.map(x=>x.dem),prom=dm.length?(dm.reduce((a,b)=>a+b,0)/dm.length).toFixed(1).replace(".",","):"–",mx=dm.length?Math.max(...dm):"–";
+ $("kpi").innerHTML=`<div class="ro"><span>En seguimiento</span><b>${Ab.length}</b><small>pasaron Y máx y no salieron</small></div><div><span>Ya salieron</span><b>${Sa.length}</b><small>después de Y máx</small></div><div><span>Demora promedio</span><b>${prom}</b><small>sorteos después de Y máx</small></div><div><span>Demora máxima</span><b>${mx}</b><small>sorteos después de Y máx</small></div>`;
+ $("n1").textContent="· "+Ab.length;$("n2").textContent="· "+Sa.length;
+ $("abiertos").innerHTML=Ab.length?Ab.map(tarjeta).join(""):'<div class="vac">Hoy no hay ningún caso en seguimiento.</div>';
+ $("salidos").innerHTML=Sa.length?Sa.map(tarjeta).join(""):'<div class="vac">Todavía no salió ningún caso después de Y máx.</div>';
+ document.querySelectorAll(".pl").forEach(e=>e.scrollLeft=e.scrollWidth)}
+function elegir(){
+ LN.turBar($("tur"),TS,null,id=>{SEL=id;elegir()});
+ const b=document.createElement("button");b.dataset.t="todos";b.className="btn";b.textContent="Todos los turnos";$("tur").prepend(b);
+ $("tur").querySelectorAll("[data-t]").forEach(x=>x.classList.toggle("on",x.dataset.t===SEL));
+ render()}
+async function cargar(){$("est").textContent="actualizando…";
+ const r=await LN.load();TS=r.turnos;if(SEL!=="todos"&&!TS.find(t=>t.id===SEL))SEL="todos";$("est").textContent=r.msg;elegir()}
+cargar();setInterval(()=>{if(!document.hidden)cargar()},120000);
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body></html>
