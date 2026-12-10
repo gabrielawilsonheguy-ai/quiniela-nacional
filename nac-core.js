@@ -84,7 +84,11 @@ function sim(data,i,f){
     break}}}
  let R=null;
  if(sale){const{Lp,dig}=sale;
-  R={cierres:[data[n-1].k],dig,gap:n-1-Lp-1,kDiag:data[Lp].k,kCirc:data[Lp+1].k,oldHasta:data[Lp].k,x:9,estado:"Salió "+dig+" ✓",sal:true}}
+  R={cierres:[data[n-1].k],dig,gap:n-1-Lp-1,kDiag:data[Lp].k,kCirc:data[Lp+1].k,oldHasta:data[Lp].k,x:9,estado:"Salió "+dig+" ✓",sal:true}
+  {const lt={};for(let k=0;k<n;k++)lt[data[k][f][i]]=k;let c2=null,m2=Infinity;for(const x in lt)if(x!==dig&&lt[x]<m2){m2=lt[x];c2=x}
+   if(c2!==null&&Object.keys(lt).length===10){const A2=analizar(data.slice(m2+1).map(z=>z[f][i]));
+    const tx=A2.canc?`cancelado por regla (${A2.canc.txt})`:(A2.nd>=9&&A2.v1!==undefined)?`9/10, ventana ${A2.v1} a ${A2.v2} (hoy va el ${A2.Yact})`:`${A2.nd}/10`;
+    R.sig={dig:c2,A:A2,txt:tx};R.estado+=`<div style="margin-top:4px;font-size:11px;line-height:1.25;color:#1B2A4A;font-weight:700;white-space:normal">Sigue el ${c2}: ${tx}</div>`}}}
  else{
   const seen=Object.keys(last).length;
   let c=null,m=Infinity;for(const x in last)if((seen<10||!disc.has(x))&&last[x]<m){m=last[x];c=x}
