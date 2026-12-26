@@ -273,7 +273,8 @@ function pintar(){
     const sh=[];for(let y=A.v1;y<=A.v2;y++)sh.push(y);const pn=nx>=A.v1?nx:-1;
     ch=`<div class="nt">Qué se juega en cada sorteo de la ventana:</div><div class="ap">`+sh.map(y=>`<div class="${y===pn?"nx":(y<nx?"pa":"")}">${y} · $ ${mon(LN.stakeY(A,y))}${y===pn?"<br><small>se juega ahora</small>":""}</div>`).join("")+`</div>`;
     nt=`<div class="nt">Si no sale en toda la ventana se pierden $ ${mon(LN.apuesta(A,A.v2,null).tot||0)}.</div>`}}
-  return `<div class="${cls}"><div class="tp"><div class="chs">${tit}</div><em>${sub}</em></div><div class="fr">${fr}</div>${bar}${ch}${nt}</div>`};
+  const gk="cg"+r.T.id+r.f+r.pos,gb=`<div style="margin-top:8px"><button class="btn" onclick="tg('${gk}')">${OPEN.has(gk)?"Ocultar gráfico":"Ver gráfico"}</button></div>`+(OPEN.has(gk)?`<div class="gr" style="margin-top:6px;overflow-x:auto">${grafico(r)}</div>`:"");
+  return `<div class="${cls}"><div class="tp"><div class="chs">${tit}</div><em>${sub}</em></div><div class="fr">${fr}</div>${bar}${ch}${nt}${gb}</div>`};
  let h="";
  for(const e of ET.slice().reverse()){const g=L.filter(x=>x.k===e[0]).sort((a,b)=>b.r.A.Yact-a.r.A.Yact);if(!g.length)continue;
   h+=`<div class="h2" style="font-size:16px;margin-top:14px">${e[1]} <span style="font-weight:400;color:#555">· ${g.length}</span></div>`+g.map(x=>card(x.r)).join("")}
