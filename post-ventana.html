@@ -89,7 +89,7 @@ td.big small{display:block;font:400 11px -apple-system,sans-serif;color:#555}
  <p class="q">Cuántos sorteos después de Y máx salió el dígito (la demora). En verde, el sorteo en que salió.</p>
  <div id="salidos"></div>
 
- <div class="met">Se toman los ciclos que entraron a Análisis, no fueron cancelados por ninguna regla y llegaron a Y máx sin salir. La demora se cuenta en sorteos después de Y máx (por ejemplo, si Y máx es 93 y sale en el 95, la demora es 2). La entrada a Análisis y la regla 3 son las mismas que elegiste en β Análisis.</div>
+ <div class="met">Se toman los ciclos que entraron a Análisis, no fueron cancelados por ninguna regla, no tenían repetición (el dígito no salió 2 o más veces seguidas antes de arrancar) y llegaron a Y máx sin salir. La demora se cuenta en sorteos después de Y máx (por ejemplo, si Y máx es 93 y sale en el 95, la demora es 2). La entrada a Análisis y la regla 3 son las mismas que elegiste en β Análisis.</div>
 </div>
 <script src="nac-core.js"></script>
 <script>
@@ -101,7 +101,7 @@ function casos(){
  const out=[];
  for(const T of (SEL==="todos"?TS:TS.filter(t=>t.id===SEL)))for(const f of["u","d"])for(let i=0;i<20;i++){
   const s=LN.sim(T.data,i,f),D=T.data,n=D.length;
-  for(const c of s.cer){if(c.tipo!=="ventana")continue;const A=c.A;
+  for(const c of s.cer){if(c.tipo!=="ventana"||LN.repe(T.data,i,f,c.L,c.dig))continue;const A=c.A;
    let te=-1;for(let k=c.t+1;k<n;k++)if(D[k][f][i]===c.dig){te=k;break}
    const Yhoy=n-1-c.L,Ys=te>=0?te-c.L:null;
    out.push({T,f,i,dig:c.dig,L:c.L,arr:c.arr,A,Ys,Yhoy,dem:Ys!==null?Ys-A.v2:Yhoy-A.v2,abierto:te<0,key:T.id+f+i+c.L})}}
