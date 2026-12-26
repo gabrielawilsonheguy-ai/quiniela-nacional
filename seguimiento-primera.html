@@ -8,15 +8,15 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/nseg-primera-32.png">
 <link rel="apple-touch-icon" href="icons/nseg-primera-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Seg Primera">
+<meta name="apple-mobile-web-app-title" content="1er">
 <style>
 :root{--navy:#1B2A4A;--gold:#C9A84C;--bg:#E8E6DF;--card:#F5F3EE;--line:#D8D4C8;--red:#C0392B;--rh:24px}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--navy);font-family:-apple-system,Segoe UI,Roboto,sans-serif}
-header .btn,header label{flex:none;white-space:nowrap}
-header{background:var(--navy);color:#fff;padding:6px 14px;border-bottom:3px solid var(--gold);display:flex;align-items:center;gap:12px}
+header .btn,header label{flex:none;white-space:nowrap}.turnos{display:flex;gap:3px;flex:none;margin-left:auto}.turnos a{color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:6px 9px;border:1.5px solid #C9A84C;border-radius:8px}.turnos a.on{background:#C9A84C;color:#1B2A4A}@media print{.turnos{display:none}}
+header{background:var(--navy);color:#fff;padding:6px 14px;border-bottom:3px solid var(--gold);display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}header h1{white-space:nowrap}
 h1{font:700 17px Georgia,serif;margin:0}
-header small{color:#cfd6e6;font-size:11px}
+header small{color:#cfd6e6;font-size:11px}.leyenda{background:var(--navy);color:#cfd6e6;font-size:11px;padding:0 14px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:-3px}
 .wrap{padding:8px 12px}
 .card{margin-bottom:14px}.ttl{font:700 18px Georgia,serif;align-self:center;margin-right:6px}
 .scroll{overflow-x:auto;overflow-y:hidden}
@@ -70,7 +70,7 @@ td.hi,tr.hl td.hi,td.old.hi{background:var(--gold)!important;color:var(--navy)!i
 .tur .btn small{font-size:10px;opacity:.7}.tur .btn.on small{opacity:.85}
 .tur .bd{display:inline-block;margin-left:6px;background:#F4A340;color:#4A2300;border-radius:9px;padding:0 6px;font:700 11px sans-serif;font-style:normal}
 </style></head><body>
-<header><div><h1>Seguimiento · Primera <span style="font-weight:400;font-size:13px">12:00</span></h1><small>Unidades: dígito más demorado por fila · cuadrado = salió el que se esperaba · tocá una celda para marcarla · naranja = en Análisis (entra 5 sorteos antes de Y mín, o a los 60 sorteos sin salir, según el selector) · se actualiza sola</small></div><label style="margin-left:auto;font-size:12px;color:#fff;cursor:pointer;white-space:nowrap;background:#2c3e66;border:1px solid #C9A84C;border-radius:8px;padding:5px 9px"><input type="checkbox" id="r3" style="vertical-align:-2px"> Aplicar regla 3</label><label style="margin-left:6px;font-size:12px;color:#fff;white-space:nowrap;background:#2c3e66;border:1px solid #C9A84C;border-radius:8px;padding:5px 9px">Entrada a Análisis <select id="ent" style="font-size:12px;border-radius:6px"><option value="B">5 sorteos antes de Y mín</option><option value="A">60 sorteos sin salir</option></select></label><a class="btn" href="index.html" style="text-decoration:none">‹ Inicio</a><a class="btn" href="analisis-beta.html" style="text-decoration:none">β Análisis Beta ›</a><a class="btn" href="jugadas.html" style="text-decoration:none">$ Jugadas</a><button class="btn" id="sy-btn">☁ Sincronizar</button></header>
+<header><div><h1>Seguimiento · Primera <span style="font-weight:400;font-size:13px">12:00</span></h1></div><label style="margin-left:auto;font-size:12px;color:#fff;cursor:pointer;white-space:nowrap;background:#2c3e66;border:1px solid #C9A84C;border-radius:8px;padding:5px 9px"><input type="checkbox" id="r3" style="vertical-align:-2px"> Aplicar regla 3</label><label style="margin-left:6px;font-size:12px;color:#fff;white-space:nowrap;background:#2c3e66;border:1px solid #C9A84C;border-radius:8px;padding:5px 9px">Entrada a Análisis <select id="ent" style="font-size:12px;border-radius:6px"><option value="B">5 sorteos antes de Y mín</option><option value="A">60 sorteos sin salir</option></select></label><span class="turnos"><a class="tb" href="seguimiento-previa.html">Prev.</a><a class="tb on" href="seguimiento-primera.html">1er</a><a class="tb" href="seguimiento-matutina.html">Mat.</a><a class="tb" href="seguimiento-vespertina.html">Vesp.</a><a class="tb" href="seguimiento-nocturna.html">Noct.</a></span><a class="btn" href="index.html" style="text-decoration:none">‹ Inicio</a><a class="btn" href="analisis-beta.html" style="text-decoration:none">β Análisis Beta ›</a><a class="btn" href="jugadas.html" style="text-decoration:none">$ Jugadas</a><button class="btn" id="sy-btn">☁ Sincronizar</button></header><div class="leyenda">Dígito más demorado por fila · cuadrado = salió el esperado · tocá una celda para marcarla · naranja = en Análisis · se actualiza sola</div>
 <div id="sync" class="wrap" hidden style="padding-bottom:0"><div class="card" style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px">
  <div id="sy-off"><div class="tb"><div style="flex:2;min-width:230px"><label>Dirección de la base (Firebase)</label><input id="sy-url" placeholder="https://xxxx-default-rtdb.firebaseio.com" style="width:100%;font-size:13px;padding:5px"></div>
  <div style="flex:2;min-width:200px"><label>Código secreto (el mismo en todos tus aparatos)</label><input id="sy-code" placeholder="pegá el código" style="width:100%;font-size:13px;padding:5px"></div>

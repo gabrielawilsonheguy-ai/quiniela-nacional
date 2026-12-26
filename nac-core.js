@@ -48,6 +48,7 @@ function analizar(ser){
    const Y=Math.min(100,Math.max(11,Math.ceil(Math.pow(10,b)-1e-9)));
    A.cad=C;A.yraw=Math.pow(10,b);A.Y=Y;A.v1=Y-10;A.v2=Y}}
  return A}
+function repe(data,i,f,L,dig){if(L<1||data[L-1][f][i]!==dig)return 0;let r=1;for(let k=L-1;k>=0&&data[k][f][i]===dig;k--)r++;return r}
 function sim(data,i,f){
  f=f||"u";const n=data.length;
  if(n<2)return{R:null,ep:null,cer:[]};
@@ -87,8 +88,8 @@ function sim(data,i,f){
   R={cierres:[data[n-1].k],dig,gap:n-1-Lp-1,kDiag:data[Lp].k,kCirc:data[Lp+1].k,oldHasta:data[Lp].k,x:9,estado:"Salió "+dig+" ✓",sal:true}
   {const lt={};for(let k=0;k<n;k++)lt[data[k][f][i]]=k;let c2=null,m2=Infinity;for(const x in lt)if(x!==dig&&lt[x]<m2){m2=lt[x];c2=x}
    if(c2!==null&&Object.keys(lt).length===10){const A2=analizar(data.slice(m2+1).map(z=>z[f][i]));
-    const tx=A2.canc?`cancelado por regla (${A2.canc.txt})`:(A2.nd>=9&&A2.v1!==undefined)?`9/10, ventana ${A2.v1} a ${A2.v2} (hoy va el ${A2.Yact})`:`${A2.nd}/10`;
-    R.sig={dig:c2,A:A2,txt:tx};R.estado+=`<div style="margin-top:4px;font-size:11px;line-height:1.25;color:#1B2A4A;font-weight:700;white-space:normal">Sigue el ${c2}: ${tx}</div>`}}}
+    let tx=A2.canc?`cancelado por regla (${A2.canc.txt})`:(A2.nd>=9&&A2.v1!==undefined)?`9/10, ventana ${A2.v1} a ${A2.v2} (hoy va el ${A2.Yact})`:`${A2.nd}/10`;
+    {const rr2=repe(data,i,f,m2,c2);if(rr2>=2)tx+=` · en espera por repetición (salió ${rr2} veces seguidas)`}R.sig={dig:c2,A:A2,txt:tx};R.estado+=`<div style="margin-top:4px;font-size:11px;line-height:1.25;color:#1B2A4A;font-weight:700;white-space:normal">Sigue el ${c2}: ${tx}</div>`}}}
  else{
   const seen=Object.keys(last).length;
   let c=null,m=Infinity;for(const x in last)if((seen<10||!disc.has(x))&&last[x]<m){m=last[x];c=x}
@@ -100,7 +101,9 @@ function sim(data,i,f){
    else{R.estado="En proceso "+dist.size+"/10";R.proc=true}
    if(seen>=10&&dist.size>=9){const A=analizar(serie(L,n-1));R.cancR=!!A.canc;if(R.cancR){R.estado="Cancelado por regla";R.proc=false;R.ana=false}
     if(!A.canc&&A.v1!==undefined){R.v1=A.v1;R.v2=A.v2;R.Y=A.Y;
-     if(R.proc&&reglas.ent==="B"){const fa=A.v1-ANTES-R.gap;if(fa>0)R.estado="Entra en "+fa+" sort."}}}}}
+     if(R.proc&&reglas.ent==="B"){const fa=A.v1-ANTES-R.gap;if(fa>0)R.estado="Entra en "+fa+" sort."}}}
+   {const rr=repe(data,i,f,L,c);if(rr>=2){R.rep=rr;R.ana=false;R.proc=false;
+    R.estado=`En espera por repetición<div style="margin-top:4px;font-size:11px;line-height:1.25;color:#8a6d1c;font-weight:700;white-space:normal">El ${c} salió ${rr} veces seguidas (hasta el ${fmt(data[L].k)}). No se juega hasta que vuelva a salir.</div>`}}}}
  if(R){for(const c of cer){if(c.tipo!=="ventana")continue;let sal=false;for(let k=c.t+1;k<n;k++)if(data[k][f][i]===c.dig){sal=true;break}
   if(!sal){const dp=n-1-c.L-c.A.v2;R.pv=(R.pv||[]).concat([{dig:c.dig,v1:c.A.v1,v2:c.A.v2,dp}]);R.estado+=`<div style="margin-top:4px;font-size:11px;line-height:1.25;color:#B03A2E;font-weight:700;white-space:normal">Post-ventana: el ${c.dig} lleva ${dp} sorteo${dp===1?"":"s"} después de Y máx (ventana ${c.A.v1}–${c.A.v2})</div>`}}}
  let epv=null;
@@ -131,5 +134,5 @@ function turBar(el,turnos,sel,onPick){
  const b=badges(turnos);
  el.innerHTML=turnos.map(t=>`<button class="btn${sel&&sel.id===t.id?' on':''}" data-t="${t.id}">${t.nombre}<small> ${t.hora}</small>${b[t.id]?`<i class="bd">${b[t.id]}</i>`:""}</button>`).join("");
  el.onclick=e=>{const x=e.target.closest("[data-t]");if(x){setTurno(x.dataset.t);onPick(x.dataset.t)}}}
-window.LN={LIM,ANTES,reglas,setR3,setEnt,fmt,parse,analizar,sim,seguimiento,apuesta,stakeY,STK,PAGA,load,pick,getTurno,setTurno,badges,turBar,URL_DATA};
+window.LN={repe,LIM,ANTES,reglas,setR3,setEnt,fmt,parse,analizar,sim,seguimiento,apuesta,stakeY,STK,PAGA,load,pick,getTurno,setTurno,badges,turBar,URL_DATA};
 })();
